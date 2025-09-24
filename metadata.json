@@ -1,0 +1,8 @@
+{
+  "name": " KRISHI MITRA v1",
+  "description": "An AI-powered mobile web application providing real-time, location-specific crop advisory, pest detection, market price tracking, and soil health recommendations for small and marginal farmers.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

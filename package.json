@@ -1,0 +1,25 @@
+{
+  "name": "krishi-mitra-v1",
+  "version": "1.0.0",
+  "description": "Krishi Mitra - A web project for agriculture assistance",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "live-server --port=3000",
+    "build": "echo \"Build step not defined\" && exit 0",
+    "deploy": "gh-pages -d dist"
+  },
+  "keywords": [
+    "agriculture",
+    "krishi",
+    "website",
+    "project"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "gh-pages": "^6.1.1"
+  },
+  "type": "commonjs"
+}
