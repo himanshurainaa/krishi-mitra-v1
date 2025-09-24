@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <!-- PWA / Mobile App specific tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6B7D3F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="KRISHI MITRA">
+    <link rel="apple-touch-icon" href="icon.svg">
+
+    <title>KRISHI MITRA</title>
+    <script>
+      // Immediately set theme from localStorage to prevent FOUC (Flash of Unstyled Content)
+      (function() {
+        const theme = localStorage.getItem('krishi_mitra_theme');
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'brand-background': '#F1F0E4',
+              'brand-surface': '#E5E3D8',
+              'brand-primary': '#6B7D3F',
+              'brand-primary-dark': '#505d2e',
+              'brand-secondary': '#A35C40',
+              'brand-text-dark': '#3a3a3a',
+              'brand-text-light': '#6b6b6b',
+              
+              // Dark mode palette
+              'dark-background': '#181F16',
+              'dark-surface': '#242F21',
+              'dark-text-heading': '#EAF0E5',
+              'dark-text-body': '#BFC9B8',
+            },
+            fontFamily: {
+              sans: ['"Manrope"', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes shake {
+        10%, 90% { transform: translateX(-1px); }
+        20%, 80% { transform: translateX(2px); }
+        30%, 50%, 70% { transform: translateX(-4px); }
+        40%, 60% { transform: translateX(4px); }
+      }
+      @keyframes pulse-subtle {
+        0%, 100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.9;
+        }
+      }
+       @keyframes pulse-border {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+        50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+      }
+      .animate-pulse-border {
+        animation: pulse-border 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out forwards;
+      }
+      .animate-fade-in-up {
+        animation: fadeInUp 0.5s ease-out forwards;
+      }
+      .animate-shake {
+        animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+      }
+      .animate-pulse-subtle {
+        animation: pulse-subtle 1.5s ease-in-out infinite;
+      }
+      .hide-scrollbar::-webkit-scrollbar { display: none; }
+      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      .animate-indeterminate-progress {
+        animation: indeterminate-progress 2s infinite ease-out;
+      }
+      @keyframes indeterminate-progress {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.1.2",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "vite": "https://aistudiocdn.com/vite@^7.1.5"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(registration => {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          }, err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
